@@ -119,6 +119,7 @@ window.SB_KEY='sb_publishable_03kY_DHRRU1H75AHtHH08A_ziMzgPrM';
 
       <label class="l" for="music">لينك أغنيتكم من يوتيوب (هتشتغل جوّه الصفحة) أو أنغامي / سبوتيفاي</label>
       <input class="inp" id="music" dir="ltr" placeholder="https://youtu.be/...">
+      <div id="ytTest" style="margin-top:10px"></div>
       <p class="note">لينك يوتيوب بيشتغل جوّه الصفحة لما تدوس على زرار 🎵، ومن نفس الزرار توقّفه وتشغّله. أي لينك تاني بيفتح برّه.</p>
 
       <div class="warn">👀 راجع الأسامي والكلام والصور كويس قبل ما تنزّل الصفحة.</div>
@@ -316,6 +317,10 @@ function build(c){var j=JSON.stringify(c).replace(/</g,'\\u003c');return '<!doct
 var tm;function upd(){clearTimeout(tm);tm=setTimeout(function(){$('pv').srcdoc=build(cfg(true))},350)}
 ['to','from','pw','hint','music','title','big','gift','wish','sign'].forEach(function(k){$(k).addEventListener('input',upd)});
 $('replay').onclick=function(){$('pv').srcdoc=build(cfg(true))};
+var lastYt='';
+function ytTest(){var m=$('music').value.match(/(?:youtu\.be\/|[?&]v=|shorts\/|live\/|embed\/)([\w-]{11})/),id=m?m[1]:'';if(id===lastYt)return;lastYt=id;
+$('ytTest').innerHTML=id?'<iframe title="الأغنية" allow="autoplay; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:200px;border:0;border-radius:14px" src="https://www.youtube.com/embed/'+id+'?playsinline=1"></iframe>':''}
+$('music').addEventListener('input',ytTest);ytTest();
 var url='',testUrl='',lastKey='',gid='';
 var API=window.SB_URL+'/rest/v1/rpc/',KEY=window.SB_KEY;
 $('make').onclick=function(){var ok=true;[['to','toErr'],['from','fromErr']].forEach(function(p){var bad=!$(p[0]).value.trim();$(p[1]).style.display=bad?'block':'none';if(bad&&ok){ok=false;$(p[0]).focus();$(p[0]).scrollIntoView({behavior:'smooth',block:'center'})}});if(!ok)return;
