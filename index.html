@@ -168,7 +168,7 @@ window.SB_KEY='sb_publishable_03kY_DHRRU1H75AHtHH08A_ziMzgPrM';
   <div style="font-size:46px">🎁</div>
   <small style="color:var(--gold);font-weight:700">الخطوة 3 من 3</small>
   <h3>صفحتك جاهزة!</h3>
-  <p>انسخ اللينك وابعته للي بتحبه.</p><p id="noPhoto" style="display:none">اللينك من غير الصورة. لو عايزها تظهر، نزّل الملف وابعته.</p>
+  <p>انسخ اللينك وابعته للي بتحبه.</p>
   <button class="cta" id="copy">🔗 انسخ اللينك</button>
   <button class="ghost" id="dl">⬇ نزّل الملف بالصورة</button>
   <button class="ghost" id="openTab">افتح الصفحة في تبويب جديد</button>
@@ -324,8 +324,9 @@ $('pw').setAttribute('inputmode','none');
 $('pw').addEventListener('click',function(){giftKb(this,S.pwType==='num',function(){document.body.style.paddingBottom=''});document.body.style.paddingBottom='420px';this.scrollIntoView({behavior:'smooth',block:'center'})});
 $('pw').addEventListener('input',function(){if(S.pwType==='num')this.value=this.value.replace(/[^0-9٠-٩\/\-.]/g,'');else this.value=this.value.replace(/\s/g,'')});
 var cb=$('colors');COLORS.forEach(function(c){var b=document.createElement('button');b.className='sw'+(c[0]===S.color?' on':'');b.innerHTML='<span style="background:'+c[2]+'"></span>'+c[1];b.onclick=function(){S.color=c[0];cb.querySelectorAll('.sw').forEach(function(z){z.classList.remove('on')});b.classList.add('on');upd()};cb.appendChild(b)});
-$('photo').onchange=function(){var file=this.files&&this.files[0];if(!file)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var m=700,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.photo=c.toDataURL('image/jpeg',.8);$('upBox').innerHTML='<img src="'+S.photo+'" alt="صورتكم"><strong>غيّر الصورة</strong>';$('upBox').appendChild($('photo'));$('rmPhoto').style.display='block';upd()};im.src=rd.result};rd.readAsDataURL(file)};
-$('rmPhoto').onclick=function(){S.photo='';$('upBox').innerHTML='<b>📷</b><strong>ارفع صورة</strong><p class="note">لحد 1 صورة. الصور بتتصغّر تلقائي عشان الصفحة تفتح بسرعة.</p>';$('upBox').appendChild($('photo'));$('photo').value='';this.style.display='none';upd()};
+var photoIn=$('photo');
+$('photo').onchange=function(){var file=this.files&&this.files[0];if(!file)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var m=700,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.photo=c.toDataURL('image/jpeg',.8);$('upBox').innerHTML='<img src="'+S.photo+'" alt="صورتكم"><strong>غيّر الصورة</strong>';$('upBox').appendChild(photoIn);$('rmPhoto').style.display='block';upd()};im.src=rd.result};rd.readAsDataURL(file)};
+$('rmPhoto').onclick=function(){S.photo='';$('upBox').innerHTML='<b>📷</b><strong>ارفع صورة</strong><p class="note">لحد 1 صورة. الصور بتتصغّر تلقائي عشان الصفحة تفتح بسرعة.</p>';$('upBox').appendChild(photoIn);photoIn.value='';this.style.display='none';upd()};
 function cfg(preview){return{g:S.g,to:$('to').value.trim(),from:$('from').value.trim(),pw:$('pw').value.trim(),pwType:S.pwType,hint:$('hint').value.trim(),color:S.color,music:$('music').value.trim(),title:$('title').value,msgs:S.msgs,photo:S.photo,big:$('big').value,gift:$('gift').value,wish:$('wish').value,sign:$('sign').value,preview:!!preview}}
 var VS=$('viewer-src').textContent,E='</'+'script>';
 function build(c){var j=JSON.stringify(c).replace(/</g,'\\u003c');return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050b10"><style>html{background:#050b10}</style><title>Happy Christmas 🎄</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet"></head><body><script id="cfg" type="application/json">'+j+E+'<script>'+$('tree-src').textContent+E+'<script>'+$('kb-src').textContent+E+'<script>'+VS+E+'</body></html>'}
@@ -347,17 +348,26 @@ testUrl=URL.createObjectURL(new Blob([build(c)],{type:'text/html'}));
 c.api=API;c.key=KEY;c.id=gid;publish(gid,c);url=URL.createObjectURL(new Blob([build(c)],{type:'text/html'}));$('done').classList.add('show')};
 $('dl').onclick=function(){var a=document.createElement('a');a.href=url;a.download='happy-christmas.html';document.body.appendChild(a);a.click();a.remove()};
 var link='',ready=false;
+function b64(u){var t='';for(var i=0;i<u.length;i++)t+=String.fromCharCode(u[i]);return btoa(t)}
+function unb64(t){return Uint8Array.from(atob(t),function(ch){return ch.charCodeAt(0)})}
+/* الصورة بتتشفّر هنا، والمفتاح في اللينك بعد # ومش بيتبعت للسيرفر */
+function lockPhoto(photo){if(!photo)return Promise.resolve(null);var key=crypto.getRandomValues(new Uint8Array(32)),iv=crypto.getRandomValues(new Uint8Array(12));
+return crypto.subtle.importKey('raw',key,'AES-GCM',false,['encrypt']).then(function(k){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(photo))}).then(function(ct){return{data:b64(iv)+'.'+b64(new Uint8Array(ct)),key:b64(key)}})}
+function unlockPhoto(data,key){if(!data||!key)return Promise.resolve('');var d=data.split('.');
+return crypto.subtle.importKey('raw',unb64(key),'AES-GCM',false,['decrypt']).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(d[0])},k,unb64(d[1]))}).then(function(b){return new TextDecoder().decode(b)}).catch(function(){return ''})}
 function publish(id,c){var j=Object.assign({},c);delete j.photo;delete j.api;delete j.key;delete j.id;delete j.preview;
 ready=false;link=location.origin+location.pathname+'?g='+id;$('copy').textContent='⏳ بيجهّز اللينك...';$('copy').disabled=true;
-$('noPhoto').style.display=$('dl').style.display=c.photo?'block':'none';
-fetch(API+'gift_publish',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_id:id,p_cfg:j})}).then(function(r){return r.json()}).then(function(r){if(!r.ok)throw 0;if(id!==gid)return;ready=true;$('copy').textContent='🔗 انسخ اللينك';$('copy').disabled=false}).catch(function(){if(id!==gid)return;$('copy').textContent='حصلت مشكلة، دوس تحاول تاني';$('copy').disabled=false})}
+$('dl').style.display='none';
+lockPhoto(c.photo).then(function(e){if(e){j.ephoto=e.data;if(id===gid)link+='#k='+encodeURIComponent(e.key)}
+return fetch(API+'gift_publish',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_id:id,p_cfg:j})})}).then(function(r){return r.json()}).then(function(r){if(!r.ok)throw 0;if(id!==gid)return;ready=true;$('copy').textContent='🔗 انسخ اللينك';$('copy').disabled=false}).catch(function(){if(id!==gid)return;$('copy').textContent='حصلت مشكلة، دوس تحاول تاني';$('copy').disabled=false})}
 $('copy').onclick=function(){if(!ready){publish(gid,cfg(false));return}
 function ok(){$('copy').textContent='✅ اتنسخ'}function manual(){prompt('انسخ اللينك',link)}
 if(navigator.clipboard)navigator.clipboard.writeText(link).then(ok,manual);else manual()};
 /* فتح هدية من لينك */
 var shared=new URLSearchParams(location.search).get('g');
-if(shared){fetch(API+'gift_get',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_id:shared})}).then(function(r){return r.json()}).then(function(c){if(!c||!c.msgs)throw 0;c.preview=false;c.photo='';c.api=API;c.key=KEY;c.id=shared;
-var fr=document.createElement('iframe');fr.allow='autoplay; encrypted-media';fr.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:999;background:#050b10;visibility:visible';fr.srcdoc=build(c);document.body.appendChild(fr)}).catch(function(){document.documentElement.classList.remove('shared');alert('اللينك ده مش شغال')})}
+if(shared){fetch(API+'gift_get',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_id:shared})}).then(function(r){return r.json()}).then(function(c){if(!c||!c.msgs)throw 0;var k=(location.hash.match(/k=([^&]+)/)||[])[1];return unlockPhoto(c.ephoto,k&&decodeURIComponent(k)).then(function(ph){
+c.preview=false;c.photo=ph;delete c.ephoto;c.api=API;c.key=KEY;c.id=shared;
+var fr=document.createElement('iframe');fr.allow='autoplay; encrypted-media';fr.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:999;background:#050b10;visibility:visible';fr.srcdoc=build(c);document.body.appendChild(fr)})}).catch(function(){document.documentElement.classList.remove('shared');alert('اللينك ده مش شغال')})}
 $('openTab').onclick=function(){window.open(testUrl,'_blank')};
 $('closeDone').onclick=function(){$('done').classList.remove('show')};
 $('helpBtn').onclick=function(){$('helpM').classList.add('show')};
