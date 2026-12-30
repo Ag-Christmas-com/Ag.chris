@@ -2,6 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#120d12">
+<script>if(/[?&]g=/.test(location.search)){document.documentElement.className='shared';document.querySelector('meta[name=theme-color]').content='#050b10'}</script>
+<style>html.shared,html.shared body{background:#050b10;overflow:hidden}html.shared body>*{visibility:hidden}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happy Christmas | صمّم شجرة الكريسماس</title>
 <meta name="description" content="صمّم شجرة كريسماس ثلاثية الأبعاد فيها رسايلك وصورتك وهدية مستخبية، مجانًا.">
@@ -165,8 +168,9 @@ window.SB_KEY='sb_publishable_03kY_DHRRU1H75AHtHH08A_ziMzgPrM';
   <div style="font-size:46px">🎁</div>
   <small style="color:var(--gold);font-weight:700">الخطوة 3 من 3</small>
   <h3>صفحتك جاهزة!</h3>
-  <p>نزّل ملف الصفحة وابعته للي بتحبه، أو ارفعه على أي استضافة مجانية. بيفتح على أي موبايل أو كمبيوتر.</p>
-  <button class="cta" id="dl">⬇ نزّل صفحة الهدية</button>
+  <p>انسخ اللينك وابعته للي بتحبه.</p><p id="noPhoto" style="display:none">اللينك من غير الصورة. لو عايزها تظهر، نزّل الملف وابعته.</p>
+  <button class="cta" id="copy">🔗 انسخ اللينك</button>
+  <button class="ghost" id="dl">⬇ نزّل الملف بالصورة</button>
   <button class="ghost" id="openTab">افتح الصفحة في تبويب جديد</button>
   <button class="ghost" id="closeDone">ارجع عدّل</button>
 </div></div>
@@ -209,7 +213,7 @@ function sub(s){return String(s||'').split('[اسمها]').join(nm).split('[اس
 var PAL={green:['#8dffb8','#2fd67a','#0b2a22'],gold:['#ffe6a3','#f2b84b','#2a1d0b'],ice:['#d4f1ff','#6cc6ff','#0a1f2e'],red:['#ffc2c8','#ff4d6d','#2a0b12'],purple:['#e6ccff','#b06cff','#1d0b2e'],pink:['#ffd6e5','#ff8fbf','#2a0b1c']};
 var pal=PAL[C.color]||PAL.green;
 var css='*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,'+pal[2]+',#050b10 70%);color:#fff;font-family:Cairo,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}'+
-'#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}'+
+'#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}'+
 '.ttl{position:fixed;top:max(46px,6vh);left:0;right:0;text-align:center;font-weight:800;font-size:clamp(19px,5vw,30px);padding:0 22px;text-shadow:0 0 18px '+pal[1]+';pointer-events:none;line-height:1.5}'+
 '.hint{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:7px 16px;font-size:12px;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;pointer-events:none}'+
 '.giftb{position:fixed;bottom:62px;left:50%;transform:translateX(-50%) scale(0);font-size:46px;background:none;border:0;cursor:pointer;transition:transform .5s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 0 14px '+pal[1]+');animation:bob 1.6s ease-in-out infinite}'+
@@ -231,10 +235,10 @@ function $(i){return document.getElementById(i)}
 $('ttl').textContent=sub(C.title);
 var msgs=(C.msgs||[]).map(sub).filter(function(m){return m.trim()});
 var lit=false,opened={},giftSeen=false;
-function setHint(){ $('hint').textContent=!lit?(f?'دوسي على الشجرة عشان تنوّريها ✨':'دوس على الشجرة عشان تنوّرها ✨'):(f?'دوسي على الكور المنوّرة 🎄':'دوس على الكور المنوّرة 🎄'); }
+function setHint(){ $('hint').textContent=!lit?(f?'دوسي على الشجرة عشان تنوّريها ✨':'دوس على الشجرة عشان تنوّرها ✨'):(f?'لفّي الشجرة ودوسي على الكور 🎄':'لفّ الشجرة ودوس على الكور 🎄'); }
 setHint();
 /* music */
-if(C.music){var yt=(C.music.match(/(?:youtu\.be\/|[?&]v=|shorts\/|live\/|embed\/)([\w-]{11})/)||[])[1];var mb=document.createElement('button');mb.className='mus';mb.textContent='🎵';mb.setAttribute('aria-label','الموسيقى');document.body.appendChild(mb);var pl=null;
+if(C.music&&/^https?:\/\//i.test(C.music)){var yt=(C.music.match(/(?:youtu\.be\/|[?&]v=|shorts\/|live\/|embed\/)([\w-]{11})/)||[])[1];var mb=document.createElement('button');mb.className='mus';mb.textContent='🎵';mb.setAttribute('aria-label','الموسيقى');document.body.appendChild(mb);var pl=null;
 mb.onclick=function(){if(pl){pl.remove();pl=null;mb.classList.remove('on');return}
 if(!yt||!/^(https?|about):$/.test(location.protocol)){window.open(C.music,'_blank');return}
 pl=document.createElement('div');pl.style.cssText='position:fixed;top:64px;left:14px;width:220px;z-index:6;text-align:center';
@@ -254,22 +258,35 @@ var POS=[[.5,.19],[.39,.33],[.62,.42],[.44,.51],[.28,.63],[.70,.66],[.50,.75]];
 var O=msgs.map(function(m,k){var q=POS[msgs.length<4?k*2+1:k];return{u:q[0],v:q[1],m:m,c:OC[k%OC.length]}});
 var L=[];for(i=0;i<70;i++){var v=.1+Math.random()*.72;L.push({u:.5+(Math.random()-.5)*v*.9,v:v,s:Math.random()*6.28,w:2+Math.random()*3})}
 var S=[];for(i=0;i<110;i++)S.push({x:Math.random(),y:Math.random(),v:.0006+Math.random()*.0016,r:.6+Math.random()*2,d:Math.random()*6.28});
-var B=[],lv=.3,T=0;
+var B=[],lv=.3,T=0,rot=0,vel=0,dn=null,mv=0,lx=0;
+var tc=document.createElement('canvas'),tx=tc.getContext('2d'),bands=null,NB=130,NS=22;
+function measure(){var c=document.createElement('canvas');c.width=tree.width;c.height=tree.height;var cx=c.getContext('2d');cx.drawImage(tree,0,0);var d=cx.getImageData(0,0,c.width,c.height).data,bh=c.height/NB;bands=[];
+for(var n=0;n<NB;n++){var yy=Math.min(c.height-1,Math.floor((n+.5)*bh)),l=-1,r=-1;for(var X=0;X<c.width;X++){if(d[(yy*c.width+X)*4+3]>60){if(l<0)l=X;r=X}}if(l>=0)bands.push({y:n*bh,h:bh,c:(l+r)/2,hw:(r-l)/2})}}
+function tri(a){return Math.asin(Math.sin(a))*2/Math.PI}
 function geo(){var ra=tree.height&&tree.width?tree.height/tree.width:1.73,top=H*.17,h=Math.min(H-top-130,W*.96*ra),w=h/ra;return{x:(W-w)/2,y:top+(H-top-130-h)/2,w:w,h:h}}
-function frame(){T+=.016;lv+=((lit?1:.3)-lv)*.04;var g=geo();x.clearRect(0,0,W,H);
-x.globalAlpha=.25+.75*lv;if(tree.complete&&tree.width)x.drawImage(tree,g.x,g.y,g.w,g.h);
+function drawTree(g){if(!tree.complete||!tree.width)return;if(!bands)measure();var cw=Math.round(g.w*D),ch=Math.round(g.h*D);if(tc.width!==cw||tc.height!==ch){tc.width=cw;tc.height=ch}tx.clearRect(0,0,cw,ch);var k=cw/tree.width,ky=ch/tree.height;
+for(var n=0;n<bands.length;n++){var b=bands[n],f=b.y/tree.height;
+if(f<.09||f>.815){tx.drawImage(tree,0,b.y,tree.width,b.h,0,b.y*ky,cw,b.h*ky+1);continue}
+for(var j=0;j<NS;j++){var p0=-Math.PI/2+Math.PI*j/NS,p1=p0+Math.PI/NS,x0=(b.c+b.hw*Math.sin(p0))*k,x1=(b.c+b.hw*Math.sin(p1))*k,t0=(((p0+rot)/Math.PI+.5)%1+1)%1,t1=t0+1/NS,sw=b.hw*1.6,u0=b.c-b.hw*.8+t0*sw;
+tx.drawImage(tree,Math.min(u0,b.c+b.hw*.8-sw/NS),b.y,sw/NS,b.h,x0,b.y*ky,x1-x0+1,b.h*ky+1)}}
+x.drawImage(tc,g.x,g.y,g.w,g.h)}
+function frame(){T+=.016;if(!dn){rot+=.006+vel;vel*=.95}lv+=((lit?1:.3)-lv)*.04;var g=geo();x.clearRect(0,0,W,H);
+x.globalAlpha=.25+.75*lv;drawTree(g);
 x.shadowColor='#ffd98a';x.fillStyle='#fff3c4';x.shadowBlur=10;
-if(lit)L.forEach(function(l){x.globalAlpha=Math.max(0,Math.sin(T*l.w+l.s));x.beginPath();x.arc(g.x+l.u*g.w,g.y+l.v*g.h,1.8,0,7);x.fill()});
-O.forEach(function(o){var px=g.x+o.u*g.w,py=g.y+o.v*g.h,rr=10;o.q={x:px,y:py};x.globalAlpha=.55+.45*lv;x.shadowColor=o.c;x.shadowBlur=18;var gr=x.createRadialGradient(px-3,py-3,1,px,py,rr);gr.addColorStop(0,'#fff');gr.addColorStop(.45,o.c);gr.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=gr;x.beginPath();x.arc(px,py,rr,0,7);x.fill();if(lit&&!opened[o.m]){x.globalAlpha=.5+.4*Math.sin(T*4);x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(px,py,rr+5,0,7);x.stroke()}});
+if(lit)L.forEach(function(l){var an=l.s+rot;if(Math.sin(an)<0)return;x.globalAlpha=Math.max(0,Math.sin(T*l.w+l.s));x.beginPath();x.arc(g.x+g.w/2+Math.cos(an)*l.v*g.w*.42,g.y+l.v*g.h,1.8,0,7);x.fill()});
+O.forEach(function(o,n){var an=n*2.399+1.2+rot,z=Math.sin(an),px=g.x+g.w/2+Math.cos(an)*o.v*g.w*.4,py=g.y+o.v*g.h,rr=8+3*(z+1)/2;o.q={x:px,y:py,z:z};x.globalAlpha=(z>-.2?1:.25)*(.55+.45*lv);x.shadowColor=o.c;x.shadowBlur=18;var gr=x.createRadialGradient(px-3,py-3,1,px,py,rr);gr.addColorStop(0,'#fff');gr.addColorStop(.45,o.c);gr.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=gr;x.beginPath();x.arc(px,py,rr,0,7);x.fill();if(lit&&!opened[o.m]&&z>-.2){x.globalAlpha=.5+.4*Math.sin(T*4);x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(px,py,rr+5,0,7);x.stroke()}});
 x.shadowBlur=0;
 for(var k=B.length-1;k>=0;k--){var b=B[k];b.x+=b.vx;b.y+=b.vy;b.vy+=.05;b.l-=.02;if(b.l<=0){B.splice(k,1);continue}x.globalAlpha=b.l;x.fillStyle=b.c;x.fillRect(b.x,b.y,2.5,2.5)}
 x.fillStyle='#fff';S.forEach(function(s){s.y+=s.v;s.d+=.01;if(s.y>1)s.y=-.02;x.globalAlpha=.7;x.beginPath();x.arc(s.x*W+Math.sin(s.d)*12,s.y*H,s.r,0,7);x.fill()});
 x.globalAlpha=1;requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 function burst(px,py,c){for(var k=0;k<40;k++){var an=Math.random()*6.28,sp=1+Math.random()*3;B.push({x:px,y:py,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-1.5,l:1,c:c||pal[0]})}}
-cv.addEventListener('pointerup',function(e){var px=e.clientX,py=e.clientY;
+cv.addEventListener('pointerdown',function(e){dn={x:e.clientX};lx=e.clientX;mv=0;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',function(e){if(!dn)return;var dx=e.clientX-lx;lx=e.clientX;rot+=dx*.012;vel=dx*.0012;mv+=Math.abs(dx)});
+cv.addEventListener('pointercancel',function(){dn=null});
+cv.addEventListener('pointerup',function(e){var d=dn;dn=null;if(!d||mv>8)return;var px=e.clientX,py=e.clientY;
 if(!lit){lit=true;setHint();burst(px,py);setTimeout(function(){$('gb').classList.add('on')},900);return}
-var best=null,bd=26;O.forEach(function(o){if(!o.q)return;var dd=Math.hypot(o.q.x-px,o.q.y-py);if(dd<bd){bd=dd;best=o}});
+var best=null,bd=26;O.forEach(function(o){if(!o.q||o.q.z<=-.2)return;var dd=Math.hypot(o.q.x-px,o.q.y-py);if(dd<bd){bd=dd;best=o}});
 if(best){opened[best.m]=1;burst(px,py,best.c);show('🎄',best.m,'حلوة ❤️',null)}else burst(px,py)});
 /* opened */
 function opened_(){if(C.api&&C.id&&!C.preview)fetch(C.api+'gift_open',{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify({p_id:C.id})}).catch(function(){})}
@@ -322,13 +339,25 @@ $('music').addEventListener('input',ytTest);ytTest();
 var url='',testUrl='',lastKey='',gid='';
 var API=window.SB_URL+'/rest/v1/rpc/',KEY=window.SB_KEY;
 $('make').onclick=function(){var ok=true;[['to','toErr'],['from','fromErr']].forEach(function(p){var bad=!$(p[0]).value.trim();$(p[1]).style.display=bad?'block':'none';if(bad&&ok){ok=false;$(p[0]).focus();$(p[0]).scrollIntoView({behavior:'smooth',block:'center'})}});if(!ok)return;
-var c=cfg(false),key=JSON.stringify(c);if(key!==lastKey){lastKey=key;gid='g'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
+var c=cfg(false),key=JSON.stringify(c);if(key!==lastKey){lastKey=key;gid='g'+Array.from(crypto.getRandomValues(new Uint8Array(24)),function(n){return (n%36).toString(36)}).join('')}
 var data={};['to','from','title','msgs','big','gift','wish','sign','music'].forEach(function(k){data[k]=c[k]});
 fetch(API+'gift_create',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_id:gid,p_data:data})}).then(function(r){return r.json()}).then(function(r){if(!r.ok)throw 0}).catch(function(){});
 if(url){URL.revokeObjectURL(url);URL.revokeObjectURL(testUrl)}
 testUrl=URL.createObjectURL(new Blob([build(c)],{type:'text/html'}));
-c.api=API;c.key=KEY;c.id=gid;url=URL.createObjectURL(new Blob([build(c)],{type:'text/html'}));$('done').classList.add('show')};
+c.api=API;c.key=KEY;c.id=gid;publish(gid,c);url=URL.createObjectURL(new Blob([build(c)],{type:'text/html'}));$('done').classList.add('show')};
 $('dl').onclick=function(){var a=document.createElement('a');a.href=url;a.download='happy-christmas.html';document.body.appendChild(a);a.click();a.remove()};
+var link='',ready=false;
+function publish(id,c){var j=Object.assign({},c);delete j.photo;delete j.api;delete j.key;delete j.id;delete j.preview;
+ready=false;link=location.origin+location.pathname+'?g='+id;$('copy').textContent='⏳ بيجهّز اللينك...';$('copy').disabled=true;
+$('noPhoto').style.display=$('dl').style.display=c.photo?'block':'none';
+fetch(API+'gift_publish',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_id:id,p_cfg:j})}).then(function(r){return r.json()}).then(function(r){if(!r.ok)throw 0;if(id!==gid)return;ready=true;$('copy').textContent='🔗 انسخ اللينك';$('copy').disabled=false}).catch(function(){if(id!==gid)return;$('copy').textContent='حصلت مشكلة، دوس تحاول تاني';$('copy').disabled=false})}
+$('copy').onclick=function(){if(!ready){publish(gid,cfg(false));return}
+function ok(){$('copy').textContent='✅ اتنسخ'}function manual(){prompt('انسخ اللينك',link)}
+if(navigator.clipboard)navigator.clipboard.writeText(link).then(ok,manual);else manual()};
+/* فتح هدية من لينك */
+var shared=new URLSearchParams(location.search).get('g');
+if(shared){fetch(API+'gift_get',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_id:shared})}).then(function(r){return r.json()}).then(function(c){if(!c||!c.msgs)throw 0;c.preview=false;c.photo='';c.api=API;c.key=KEY;c.id=shared;
+var fr=document.createElement('iframe');fr.allow='autoplay; encrypted-media';fr.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:999;background:#050b10;visibility:visible';fr.srcdoc=build(c);document.body.appendChild(fr)}).catch(function(){document.documentElement.classList.remove('shared');alert('اللينك ده مش شغال')})}
 $('openTab').onclick=function(){window.open(testUrl,'_blank')};
 $('closeDone').onclick=function(){$('done').classList.remove('show')};
 $('helpBtn').onclick=function(){$('helpM').classList.add('show')};
