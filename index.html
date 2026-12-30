@@ -176,6 +176,28 @@ window.SB_KEY='sb_publishable_03kY_DHRRU1H75AHtHH08A_ziMzgPrM';
   <button class="cta" data-close>تمام</button>
 </div></div>
 
+<script id="kb-src">
+window.giftKb=function(inp,isNum,onClose){
+var old=document.getElementById('gkb');if(old)old.remove();
+var en=false,box=document.createElement('div');box.id='gkb';box.dir='ltr';
+box.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:200;background:rgba(22,14,22,.98);border-top:1px solid #3a3038;padding:10px 8px calc(12px + env(safe-area-inset-bottom));font-family:Cairo,system-ui,sans-serif;touch-action:manipulation';
+function close(){box.remove();document.removeEventListener('pointerdown',out,true);onClose&&onClose()}
+function out(e){if(!box.isConnected){document.removeEventListener('pointerdown',out,true);return}if(e.target!==inp&&!box.contains(e.target))close()}
+function type(v){inp.value=v.slice(0,30);inp.dispatchEvent(new Event('input',{bubbles:true}))}
+function key(t,fn,bg,col,span){var b=document.createElement('button');b.type='button';b.textContent=t;b.style.cssText='flex:'+(span||1)+' 1 0;min-width:0;height:'+(isNum?52:44)+'px;border:0;border-radius:10px;font:700 '+(isNum?22:17)+'px Cairo,system-ui,sans-serif;cursor:pointer;background:'+(bg||'#eeecee')+';color:'+(col||'#1a1218');b.onpointerdown=function(e){e.preventDefault()};b.onclick=function(e){e.stopPropagation();fn?fn():type(inp.value+t)};return b}
+function del(){return key('⌫',function(){type(inp.value.slice(0,-1))},'#55505a','#fff')}
+function done(span){return key('تم',close,'#e8a9b6','#1a1218',span)}
+function draw(){box.innerHTML='';
+var head=document.createElement('div');head.dir='rtl';head.style.cssText='max-width:440px;margin:0 auto 8px;display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:800';head.innerHTML='<span>الباسورد 🔒</span>';
+var ok=key('تم ✓',close,'#e8a9b6');ok.style.cssText+=';flex:0 0 76px;height:36px;border-radius:999px;font-size:14px';head.appendChild(ok);box.appendChild(head);
+var rows;
+if(isNum)rows=[['1','2','3',del()],['4','5','6','/'],['7','8','9','-'],['.','0',done(2)]];
+else{rows=[['1','2','3','4','5','6','7','8','9','0']];
+rows=rows.concat(en?[[...'qwertyuiop'],[...'asdfghjkl'],[...'zxcvbnm',del()]]:[[...'ضصثقفغعهخحج'],[...'شسيبلاتنمكط'],[...'ذءؤرىةوزظد',del()]]);
+rows.push([key(en?'عربي':'English',function(){en=!en;draw()},'#55505a','#fff'),done()]);}
+rows.forEach(function(r){var d=document.createElement('div');d.style.cssText='display:flex;gap:5px;max-width:440px;margin:0 auto 6px';r.forEach(function(k){d.appendChild(typeof k==='string'?key(k):k)});box.appendChild(d)})}
+draw();document.body.appendChild(box);document.addEventListener('pointerdown',out,true)};
+</script>
 <script type="text/plain" id="viewer-src">
 (function(){
 var C=JSON.parse(document.getElementById('cfg').textContent);
@@ -209,8 +231,13 @@ var lit=false,opened={},giftSeen=false;
 function setHint(){ $('hint').textContent=!lit?(f?'دوسي على الشجرة عشان تنوّريها ✨':'دوس على الشجرة عشان تنوّرها ✨'):(f?'لفّي الشجرة ودوسي على الكور 🎄':'لفّ الشجرة ودوس على الكور 🎄'); }
 setHint();
 /* music */
-if(C.music){var yt=(C.music.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];var mb=document.createElement('button');mb.className='mus';mb.textContent='🎵';mb.setAttribute('aria-label','الموسيقى');document.body.appendChild(mb);var fr=null;
-mb.onclick=function(){if(!yt){window.open(C.music,'_blank');return}if(fr){fr.remove();fr=null;mb.classList.remove('on');return}fr=document.createElement('iframe');fr.allow='autoplay';fr.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none';fr.src='https://www.youtube.com/embed/'+yt+'?autoplay=1&loop=1&playlist='+yt;document.body.appendChild(fr);mb.classList.add('on')}}
+if(C.music){var yt=(C.music.match(/(?:youtu\.be\/|[?&]v=|shorts\/|live\/|embed\/)([\w-]{11})/)||[])[1];var mb=document.createElement('button');mb.className='mus';mb.textContent='🎵';mb.setAttribute('aria-label','الموسيقى');document.body.appendChild(mb);var pl=null;
+mb.onclick=function(){if(pl){pl.remove();pl=null;mb.classList.remove('on');return}
+if(!yt||!/^(https?|about):$/.test(location.protocol)){window.open(C.music,'_blank');return}
+pl=document.createElement('div');pl.style.cssText='position:fixed;top:64px;left:14px;width:220px;z-index:6;text-align:center';
+var fr=document.createElement('iframe');fr.allow='autoplay; encrypted-media';fr.referrerPolicy='strict-origin-when-cross-origin';fr.style.cssText='width:220px;height:200px;border:0;border-radius:12px';fr.src='https://www.youtube.com/embed/'+yt+'?autoplay=1&playsinline=1&loop=1&playlist='+yt;
+var ln=document.createElement('a');ln.href=C.music;ln.target='_blank';ln.textContent='لو ما اشتغلتش افتحها في يوتيوب';ln.style.cssText='color:#fff;font-size:11px';
+pl.appendChild(fr);pl.appendChild(ln);document.body.appendChild(pl);mb.classList.add('on')}}
 /* modal */
 function show(icon,text,btn,photo,cb){$('moI').textContent=icon;$('moT').textContent=text;$('moB').textContent=btn;var p=$('moP');if(photo){p.src=photo;p.style.display='block'}else p.style.display='none';$('mo').classList.add('show');$('moB').onclick=function(){$('mo').classList.remove('show');cb&&cb()}}
 $('gb').onclick=function(){show('🎁',sub(C.gift),f?'كمّلي ❤️':'كمّل ❤️',C.photo,function(){$('finB').textContent=sub(C.big);$('finW').textContent=sub(C.wish);$('finS').textContent=sub(C.sign);$('finR').textContent=f?'ارجعي للشجرة 🎄':'ارجع للشجرة 🎄';$('fin').classList.add('show')})};
@@ -251,9 +278,9 @@ if(C.api&&C.id){var nt=document.createElement('div');nt.textContent='صاحب ا
 if(!C.pw)opened_();
 /* lock */
 if(C.pw&&!C.preview){var lk=document.createElement('div');lk.className='ov show lk';lk.innerHTML='<div class="cd"><div style="font-size:40px">🔒</div><p style="font-weight:800;font-size:19px;margin-top:6px"></p><input dir="ltr"><div class="h"></div><button class="btn"></button></div>';document.body.appendChild(lk);
-lk.querySelector('p').textContent=f?'الصفحة دي مقفولة، اكتبي الباسورد':'الصفحة دي مقفولة، اكتب الباسورد';var inp=lk.querySelector('input');if(C.pwType==='num')inp.inputMode='numeric';var bt=lk.querySelector('button');bt.textContent=f?'افتحي 🎁':'افتح 🎁';
-function norm(s){return String(s).replace(/\s+/g,'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).toLowerCase()}
-function tryIt(){if(norm(inp.value)===norm(C.pw)){lk.remove();opened_()}else{var c=lk.querySelector('.cd');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');if(C.hint){var h=lk.querySelector('.h');h.textContent='تلميح: '+C.hint;h.style.display='block'}}}
+lk.querySelector('p').textContent=f?'الصفحة دي مقفولة، اكتبي الباسورد':'الصفحة دي مقفولة، اكتب الباسورد';var inp=lk.querySelector('input');inp.inputMode='none';inp.onclick=function(){lk.style.paddingBottom='300px';lk.style.overflow='auto';giftKb(inp,C.pwType==='num',function(){lk.style.paddingBottom=''})};var bt=lk.querySelector('button');bt.textContent=f?'افتحي 🎁':'افتح 🎁';
+function norm(s){return String(s).replace(/\s+/g,'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[أإآ]/g,'ا').toLowerCase()}
+function tryIt(){if(norm(inp.value)===norm(C.pw)){var k=document.getElementById('gkb');if(k)k.remove();lk.remove();opened_()}else{var c=lk.querySelector('.cd');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');if(C.hint){var h=lk.querySelector('.h');h.textContent='تلميح: '+C.hint;h.style.display='block'}}}
 bt.onclick=tryIt;inp.onkeydown=function(e){if(e.key==='Enter')tryIt()}}
 })();
 </script>
@@ -276,14 +303,16 @@ function renderMsgs(){var box=$('msgs');box.innerHTML='';S.msgs.forEach(function
 $('addMsg').onclick=function(){if(S.msgs.length<7){S.msgs.push('');renderMsgs();upd()}};
 function seg(id,key,cb){var b=$(id).querySelectorAll('button');b.forEach(function(el){el.onclick=function(){var old=S[key];b.forEach(function(z){z.classList.remove('on')});el.classList.add('on');S[key]=el.dataset.v;cb&&cb(old);upd()}})}
 seg('gender','g',function(old){if(old!==S.g)swap(old,S.g)});
-seg('pwType','pwType',function(){var n=S.pwType==='num';$('pw').inputMode=n?'numeric':'text';$('pw').placeholder=n?'مثلًا 10/11 أو 1402':'مثلًا اسم الدلع';$('pwNote').textContent=n?'أرقام بس، وتقدر تكتب تاريخ بـ / أو -. من غير مسافات. اللي هتوصله الهدية هيكتبه بنفس الكيبورد ده. سيبه فاضي لو عايز الصفحة تفتح على طول.':'حروف عربي أو إنجليزي من غير مسافات. سيبه فاضي لو عايز الصفحة تفتح على طول.'});
-$('pw').addEventListener('input',function(){if(S.pwType==='num')this.value=this.value.replace(/[^0-9٠-٩\/\-]/g,'');else this.value=this.value.replace(/\s/g,'')});
+seg('pwType','pwType',function(){var n=S.pwType==='num';var k=document.getElementById('gkb');if(k)k.remove();document.body.style.paddingBottom='';$('pw').placeholder=n?'مثلًا 10/11 أو 1402':'مثلًا اسم الدلع';$('pwNote').textContent=n?'أرقام بس، وتقدر تكتب تاريخ بـ / أو -. من غير مسافات. اللي هتوصله الهدية هيكتبه بنفس الكيبورد ده. سيبه فاضي لو عايز الصفحة تفتح على طول.':'حروف عربي أو إنجليزي من غير مسافات. سيبه فاضي لو عايز الصفحة تفتح على طول.'});
+$('pw').setAttribute('inputmode','none');
+$('pw').addEventListener('click',function(){giftKb(this,S.pwType==='num',function(){document.body.style.paddingBottom=''});document.body.style.paddingBottom='420px';this.scrollIntoView({behavior:'smooth',block:'center'})});
+$('pw').addEventListener('input',function(){if(S.pwType==='num')this.value=this.value.replace(/[^0-9٠-٩\/\-.]/g,'');else this.value=this.value.replace(/\s/g,'')});
 var cb=$('colors');COLORS.forEach(function(c){var b=document.createElement('button');b.className='sw'+(c[0]===S.color?' on':'');b.innerHTML='<span style="background:'+c[2]+'"></span>'+c[1];b.onclick=function(){S.color=c[0];cb.querySelectorAll('.sw').forEach(function(z){z.classList.remove('on')});b.classList.add('on');upd()};cb.appendChild(b)});
 $('photo').onchange=function(){var file=this.files&&this.files[0];if(!file)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var m=700,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.photo=c.toDataURL('image/jpeg',.8);$('upBox').innerHTML='<img src="'+S.photo+'" alt="صورتكم"><strong>غيّر الصورة</strong>';$('upBox').appendChild($('photo'));$('rmPhoto').style.display='block';upd()};im.src=rd.result};rd.readAsDataURL(file)};
 $('rmPhoto').onclick=function(){S.photo='';$('upBox').innerHTML='<b>📷</b><strong>ارفع صورة</strong><p class="note">لحد 1 صورة. الصور بتتصغّر تلقائي عشان الصفحة تفتح بسرعة.</p>';$('upBox').appendChild($('photo'));$('photo').value='';this.style.display='none';upd()};
 function cfg(preview){return{g:S.g,to:$('to').value.trim(),from:$('from').value.trim(),pw:$('pw').value.trim(),pwType:S.pwType,hint:$('hint').value.trim(),color:S.color,music:$('music').value.trim(),title:$('title').value,msgs:S.msgs,photo:S.photo,big:$('big').value,gift:$('gift').value,wish:$('wish').value,sign:$('sign').value,preview:!!preview}}
 var VS=$('viewer-src').textContent,E='</'+'script>';
-function build(c){var j=JSON.stringify(c).replace(/</g,'\\u003c');return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>Happy Christmas 🎄</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet"></head><body><script id="cfg" type="application/json">'+j+E+'<script>'+VS+E+'</body></html>'}
+function build(c){var j=JSON.stringify(c).replace(/</g,'\\u003c');return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>Happy Christmas 🎄</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet"></head><body><script id="cfg" type="application/json">'+j+E+'<script>'+$('kb-src').textContent+E+'<script>'+VS+E+'</body></html>'}
 var tm;function upd(){clearTimeout(tm);tm=setTimeout(function(){$('pv').srcdoc=build(cfg(true))},350)}
 ['to','from','pw','hint','music','title','big','gift','wish','sign'].forEach(function(k){$(k).addEventListener('input',upd)});
 $('replay').onclick=function(){$('pv').srcdoc=build(cfg(true))};
