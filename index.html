@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Christmas | صمّم شجرة الكريسماس</title>
+<meta name="description" content="صمّم شجرة كريسماس ثلاثية الأبعاد فيها رسايلك وصورتك وهدية مستخبية، مجانًا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120d12;--card:#1c161b;--card2:#241d23;--line:#3a3038;--text:#f6eee6;--muted:#a99ca4;--pink:#f8c4c9;--pink2:#e8919c;--green:#2fbf71;--gold:#f2c46d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:Cairo,system-ui,sans-serif}
+body{min-height:100vh;padding-bottom:110px;overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+header{position:sticky;top:0;z-index:20;background:rgba(18,13,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid #2a2128}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:.2px;font-family:Georgia,serif}
+.brand i{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--pink2));display:grid;place-items:center;font-style:normal;font-size:17px;box-shadow:0 0 22px rgba(248,196,201,.35)}
+.links{display:flex;gap:22px;font-size:14px;color:var(--muted)}.links a{color:inherit;text-decoration:none}.links a.on{color:var(--text)}
+.help{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;background:transparent;cursor:pointer}
+.garland{height:22px;background:radial-gradient(circle at 10px 4px,#3ddc84 0 2px,transparent 3px) 0 0/26px 14px,repeating-linear-gradient(90deg,#1f7a46 0 4px,#2fbf71 4px 7px,#165c35 7px 10px);-webkit-mask:radial-gradient(18px 12px at 50% 0,#000 98%,transparent) 0 0/36px 22px;mask:radial-gradient(18px 12px at 50% 0,#000 98%,transparent) 0 0/36px 22px;filter:drop-shadow(0 0 6px rgba(47,191,113,.55))}
+main{position:relative;z-index:2;max-width:1180px;margin:auto;padding:22px 18px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:44px;align-items:start}
+.crumb{font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center}.crumb b{color:var(--gold);font-weight:700}.crumb a{color:var(--muted);text-decoration:none}
+h1{font-family:"Aref Ruqaa",serif;font-size:52px;line-height:1.25;margin:6px 0 4px}
+.lead{color:var(--muted);font-size:15px;line-height:1.8;margin-bottom:22px}
+.card{background:linear-gradient(180deg,var(--card),#171217);border:1px solid #2d242b;border-radius:22px;padding:22px;margin-bottom:22px}
+.card h2{font-size:24px;font-weight:800;margin-bottom:16px}
+label.l{display:block;font-weight:700;font-size:14px;margin:18px 0 8px}
+.note{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.7}
+.inp{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;outline:none;transition:.2s;resize:vertical}
+.inp:focus{border-color:var(--pink2);box-shadow:0 0 0 3px rgba(232,145,156,.15)}
+textarea.inp{min-height:80px;line-height:1.7}
+.seg{display:flex;gap:10px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
+.seg button.on{background:#f6eee6;color:#1a1218;border-color:#f6eee6}
+.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sw{border:2px solid transparent;border-radius:16px;padding:10px;background:var(--card2);cursor:pointer;text-align:center;font-size:13px;font-weight:700}
+.sw span{display:block;height:34px;border-radius:10px;margin-bottom:8px}
+.sw.on{border-color:var(--pink)}
+.warn{background:rgba(242,196,109,.08);border:1px solid rgba(242,196,109,.3);color:#f4dca8;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.7;margin-top:18px}
+.msg{display:grid;grid-template-columns:30px minmax(0,1fr) 34px;gap:8px;align-items:start;margin-bottom:10px}
+.msg .n{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8fa3,#b3123a);display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:10px}
+.msg textarea{min-height:56px}
+.x{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;margin-top:8px}
+.add{border:1px dashed var(--line);background:transparent;border-radius:14px;padding:12px;width:100%;font-weight:700;cursor:pointer;color:var(--pink)}
+.counter{float:left;font-size:12px;color:var(--muted);font-weight:400}
+.up{border:1px dashed var(--line);border-radius:16px;padding:20px;text-align:center;cursor:pointer;background:var(--card2);display:block}
+.up b{display:block;font-size:28px}.up img{max-width:120px;max-height:120px;border-radius:12px;display:block;margin:0 auto 8px}
+.side{position:sticky;top:96px;text-align:center}
+.phone{width:340px;height:700px;margin:auto;border-radius:48px;background:#251d26;border:1px solid #3b313b;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 0 2px #120d12;position:relative}
+.phone:before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:84px;height:24px;background:#000;border-radius:20px;z-index:3}
+.phone iframe{width:100%;height:100%;border:0;border-radius:36px;background:#06131a;display:block}
+.replay{margin-top:14px;border:1px solid var(--line);background:transparent;border-radius:999px;padding:9px 18px;font-weight:700;font-size:13px;cursor:pointer}
+.live{font-size:13px;color:var(--muted);margin-top:12px}
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(16,11,16,.96);border-top:1px solid #2a2128;backdrop-filter:blur(10px)}
+.bar .in{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;gap:12px}
+.price small{display:block;font-size:13px;color:var(--muted)}.price b{font-size:22px;color:var(--pink)}.price em{font-style:normal;background:#2fbf71;color:#06170d;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;margin-inline-start:8px}
+.cta{background:linear-gradient(135deg,#fbd5d8,var(--pink2));color:#2a0f17;border:0;border-radius:999px;padding:14px 26px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 10px 30px rgba(232,145,156,.3)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;max-width:440px;width:100%;padding:28px;text-align:center}
+.box h3{font-size:24px;margin:8px 0}.box p{color:var(--muted);line-height:1.8;font-size:14px}
+.box .cta{width:100%;margin-top:16px}.box .ghost{width:100%;margin-top:10px;border:1px solid var(--line);background:transparent;border-radius:999px;padding:12px;font-weight:700;cursor:pointer}
+.err{color:#ff8a9a;font-size:13px;margin-top:6px;display:none}
+@media(max-width:900px){main{grid-template-columns:1fr;gap:20px}.side{position:static;order:-1}.links{display:none}h1{font-size:40px}.phone{width:300px;height:600px}.colors{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<header>
+  <div class="nav">
+    <div class="brand"><i>🎄</i>Happy Christmas</div>
+    <nav class="links"><a href="#">القوالب</a><a class="on" href="#">صمّم هديتك</a><a href="#">إزاي تشتغل</a></nav>
+    <button class="help" id="helpBtn">محتاج مساعدة؟</button>
+  </div>
+  <div class="garland"></div>
+</header>
+
+<main>
+  <section>
+    <div class="crumb"><a href="#">→ كل القوالب</a><span>——</span><b>الخطوة 2 من 3</b></div>
+    <h1>شجرة الكريسماس</h1>
+    <p class="lead">شجرة 3D من آلاف النقط المنوّرة بتلفّها بصباعها وتنوّرها بلمسة، كل كورة فيها رسالة منك، وتحتها هدية مستخبية، والتلج نازل.</p>
+
+    <div class="card">
+      <h2>الأساسيات</h2>
+      <label class="l">الهدية رايحة لمين؟</label>
+      <div class="seg" id="gender"><button data-v="f" class="on">👧 لحبيبتك</button><button data-v="m">👦 لحبيبك</button></div>
+      <p class="note">كلام الصفحة كله (الرسايل والأزرار زي «افتحي» و«دوسي») هيتكتب على حسب اختيارك، إلا الكلام اللي انت كتبته بإيدك.</p>
+
+      <label class="l" for="to">اسم اللي هتوصله الهدية (أو اسم الدلع) *</label>
+      <input class="inp" id="to" maxlength="30">
+      <p class="note">الاسم ده بيتحط لوحده في كل الكلام تحت، مكان [اسمها] أو [اسمه].</p>
+      <p class="err" id="toErr">اكتب اسم اللي هتوصله الهدية الأول.</p>
+
+      <label class="l" for="from">اسمك *</label>
+      <input class="inp" id="from" maxlength="30">
+      <p class="note">واسمك بيتحط لوحده مكان [اسمك] (زي التوقيع).</p>
+      <p class="err" id="fromErr">اكتب اسمك الأول.</p>
+
+      <label class="l">باسورد الصفحة (اختياري)</label>
+      <div class="seg" id="pwType"><button data-v="num" class="on">🔢 أرقام وتواريخ</button><button data-v="txt">🔤 حروف</button></div>
+      <input class="inp" id="pw" style="margin-top:12px" placeholder="مثلًا 10/11 أو 1402" inputmode="numeric" dir="auto">
+      <p class="note" id="pwNote">أرقام بس، وتقدر تكتب تاريخ بـ / أو -. من غير مسافات. اللي هتوصله الهدية هيكتبه بنفس الكيبورد ده. سيبه فاضي لو عايز الصفحة تفتح على طول.</p>
+
+      <label class="l" for="hint">تلميح لو غلطت في الباسورد</label>
+      <input class="inp" id="hint" value="يوم الكريسماس 🎄 (شهر ويوم)">
+
+      <label class="l">الألوان</label>
+      <div class="colors" id="colors"></div>
+
+      <label class="l" for="music">لينك أغنيتكم من يوتيوب (هتشتغل جوّه الصفحة) أو أنغامي / سبوتيفاي</label>
+      <input class="inp" id="music" dir="ltr" placeholder="https://youtu.be/...">
+      <p class="note">لينك يوتيوب بيشتغل جوّه الصفحة لما تدوس على زرار 🎵، ومن نفس الزرار توقّفه وتشغّله. أي لينك تاني بيفتح برّه.</p>
+
+      <div class="warn">👀 راجع الأسامي والكلام والصور كويس قبل ما تنزّل الصفحة.</div>
+    </div>
+
+    <div class="card">
+      <h2>الكلام والتفاصيل</h2>
+      <label class="l" for="title">العنوان</label>
+      <input class="inp" id="title">
+
+      <label class="l">رسايل الكور (رسالة في كل كورة) <span class="counter" id="cnt">من 1 لـ 7</span></label>
+      <div id="msgs"></div>
+      <button class="add" id="addMsg">+ ضيف كورة</button>
+
+      <label class="l">صورتكم في الهدية (اختياري)</label>
+      <label class="up" id="upBox"><input type="file" id="photo" accept="image/*" hidden><b>📷</b><strong>ارفع صورة</strong><p class="note">لحد 1 صورة. الصور بتتصغّر تلقائي عشان الصفحة تفتح بسرعة.</p></label>
+      <button class="ghost add" id="rmPhoto" style="display:none;margin-top:8px">شيل الصورة</button>
+
+      <label class="l" for="big">الجملة الكبيرة في الآخر</label>
+      <textarea class="inp" id="big"></textarea>
+      <label class="l" for="gift">رسالة الهدية</label>
+      <textarea class="inp" id="gift" style="min-height:110px"></textarea>
+      <label class="l" for="wish">أمنية رأس السنة</label>
+      <input class="inp" id="wish">
+      <label class="l" for="sign">التوقيع</label>
+      <input class="inp" id="sign">
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="phone"><iframe id="pv" title="معاينة شجرة الكريسماس"></iframe></div>
+    <button class="replay" id="replay">↻ شغّل من الأول</button>
+    <p class="live">دي معاينة حيّة، بتتحدّث وإنت بتكتب</p>
+  </aside>
+</main>
+
+<div class="bar"><div class="in">
+  <div class="price"><small>شجرة الكريسماس</small><b>مجاني</b><em>100%</em></div>
+  <button class="cta" id="make">اعمل صفحتك ←</button>
+</div></div>
+
+<div class="modal" id="done"><div class="box">
+  <div style="font-size:46px">🎁</div>
+  <small style="color:var(--gold);font-weight:700">الخطوة 3 من 3</small>
+  <h3>صفحتك جاهزة!</h3>
+  <p>نزّل ملف الصفحة وابعته للي بتحبه، أو ارفعه على أي استضافة مجانية. بيفتح على أي موبايل أو كمبيوتر.</p>
+  <button class="cta" id="dl">⬇ نزّل صفحة الهدية</button>
+  <button class="ghost" id="openTab">افتح الصفحة في تبويب جديد</button>
+  <button class="ghost" id="closeDone">ارجع عدّل</button>
+</div></div>
+
+<div class="modal" id="helpM"><div class="box">
+  <div style="font-size:40px">🎄</div><h3>إزاي تعملها؟</h3>
+  <p>1. اكتب الأسامي واختار الألوان.<br>2. اكتب رسايل الكور وارفع صورتكم.<br>3. دوس «اعمل صفحتك» ونزّل الملف وابعته. كله مجاني.</p>
+  <button class="cta" data-close>تمام</button>
+</div></div>
+
+<script type="text/plain" id="viewer-src">
+(function(){
+var C=JSON.parse(document.getElementById('cfg').textContent);
+var f=C.g==='f';
+var nm=C.to||(f?'حبيبتي':'حبيبي'),me=C.from||'أنا';
+function sub(s){return String(s||'').split('[اسمها]').join(nm).split('[اسمه]').join(nm).split('[اسمك]').join(me);}
+var PAL={green:['#8dffb8','#2fd67a','#0b2a22'],gold:['#ffe6a3','#f2b84b','#2a1d0b'],ice:['#d4f1ff','#6cc6ff','#0a1f2e'],red:['#ffc2c8','#ff4d6d','#2a0b12'],purple:['#e6ccff','#b06cff','#1d0b2e'],pink:['#ffd6e5','#ff8fbf','#2a0b1c']};
+var pal=PAL[C.color]||PAL.green;
+var css='*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,'+pal[2]+',#050b10 70%);color:#fff;font-family:Cairo,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}'+
+'#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}'+
+'.ttl{position:fixed;top:max(46px,6vh);left:0;right:0;text-align:center;font-weight:800;font-size:clamp(19px,5vw,30px);padding:0 22px;text-shadow:0 0 18px '+pal[1]+';pointer-events:none;line-height:1.5}'+
+'.hint{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:7px 16px;font-size:12px;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;pointer-events:none}'+
+'.giftb{position:fixed;bottom:62px;left:50%;transform:translateX(-50%) scale(0);font-size:46px;background:none;border:0;cursor:pointer;transition:transform .5s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 0 14px '+pal[1]+');animation:bob 1.6s ease-in-out infinite}'+
+'.giftb.on{transform:translateX(-50%) scale(1)}@keyframes bob{50%{margin-bottom:8px}}'+
+'.mus{position:fixed;top:14px;left:14px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);font-size:18px;cursor:pointer;z-index:5}.mus.on{box-shadow:0 0 16px '+pal[1]+'}'+
+'.ov{position:fixed;inset:0;background:rgba(2,6,10,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:22px;z-index:10}.ov.show{display:flex;animation:fi .35s}'+
+'@keyframes fi{from{opacity:0}}.cd{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:26px 22px;max-width:360px;width:100%;text-align:center;animation:pop .45s cubic-bezier(.3,1.5,.5,1)}'+
+'@keyframes pop{from{transform:scale(.8)}}.cd p{white-space:pre-line;line-height:1.9;font-size:16px}.cd img{width:100%;max-height:260px;object-fit:cover;border-radius:16px;margin-bottom:14px}'+
+'.cd .big{font-size:26px;font-weight:800;line-height:1.5;text-shadow:0 0 18px '+pal[1]+';margin-bottom:12px}.cd .sg{margin-top:14px;color:'+pal[0]+';font-weight:700}'+
+'.btn{margin-top:18px;background:'+pal[1]+';color:#071008;border:0;border-radius:999px;padding:11px 26px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}'+
+'.lk input{width:100%;margin-top:14px;padding:13px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;font-size:20px;text-align:center;letter-spacing:3px;font-family:inherit;outline:none}'+
+'.lk .h{margin-top:10px;font-size:13px;color:#ffc2c8;display:none}.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+document.body.innerHTML='<canvas id="cv"></canvas><div class="ttl" id="ttl"></div><div class="hint" id="hint"></div><button class="giftb" id="gb" aria-label="الهدية">🎁</button>'+
+'<div class="ov" id="mo"><div class="cd"><div style="font-size:30px;margin-bottom:8px" id="moI">🎄</div><img id="moP" alt="" style="display:none"><p id="moT"></p><button class="btn" id="moB"></button></div></div>'+
+'<div class="ov" id="fin"><div class="cd"><div class="big" id="finB"></div><p id="finW"></p><div class="sg" id="finS"></div><button class="btn" id="finR"></button></div></div>';
+function $(i){return document.getElementById(i)}
+$('ttl').textContent=sub(C.title);
+var msgs=(C.msgs||[]).map(sub).filter(function(m){return m.trim()});
+var lit=false,opened={},giftSeen=false;
+function setHint(){ $('hint').textContent=!lit?(f?'دوسي على الشجرة عشان تنوّريها ✨':'دوس على الشجرة عشان تنوّرها ✨'):(f?'لفّي الشجرة ودوسي على الكور 🎄':'لفّ الشجرة ودوس على الكور 🎄'); }
+setHint();
+/* music */
+if(C.music){var yt=(C.music.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];var mb=document.createElement('button');mb.className='mus';mb.textContent='🎵';mb.setAttribute('aria-label','الموسيقى');document.body.appendChild(mb);var fr=null;
+mb.onclick=function(){if(!yt){window.open(C.music,'_blank');return}if(fr){fr.remove();fr=null;mb.classList.remove('on');return}fr=document.createElement('iframe');fr.allow='autoplay';fr.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none';fr.src='https://www.youtube.com/embed/'+yt+'?autoplay=1&loop=1&playlist='+yt;document.body.appendChild(fr);mb.classList.add('on')}}
+/* modal */
+function show(icon,text,btn,photo,cb){$('moI').textContent=icon;$('moT').textContent=text;$('moB').textContent=btn;var p=$('moP');if(photo){p.src=photo;p.style.display='block'}else p.style.display='none';$('mo').classList.add('show');$('moB').onclick=function(){$('mo').classList.remove('show');cb&&cb()}}
+$('gb').onclick=function(){show('🎁',sub(C.gift),f?'كمّلي ❤️':'كمّل ❤️',C.photo,function(){$('finB').textContent=sub(C.big);$('finW').textContent=sub(C.wish);$('finS').textContent=sub(C.sign);$('finR').textContent=f?'ارجعي للشجرة 🎄':'ارجع للشجرة 🎄';$('fin').classList.add('show')})};
+$('finR').onclick=function(){$('fin').classList.remove('show')};
+/* canvas */
+var cv=$('cv'),x=cv.getContext('2d'),W,H,D;
+function rs(){D=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;x.setTransform(D,0,0,D,0,0)}rs();addEventListener('resize',rs);
+var P=[],i,t;
+for(i=0;i<1100;i++){t=i/1100;P.push({y:t,r:t,a:t*Math.PI*2*10+(Math.random()-.5)*.25,j:(Math.random()-.5)*.05,s:Math.random()*6.28,w:1+Math.random()*3,c:Math.random()<.5?0:1})}
+for(i=0;i<1300;i++){t=Math.pow(Math.random(),.7);P.push({y:t,r:t*Math.pow(Math.random(),.35),a:Math.random()*6.28,j:0,s:Math.random()*6.28,w:1+Math.random()*3,c:Math.random()<.2?0:1})}
+var OC=['#ff3b5c','#ffd166','#ff7ab6','#7ad7ff','#c77dff','#ffffff','#ff9f43'];
+var O=msgs.map(function(m,k){var tt=.22+.68*(k+.5)/msgs.length;return{y:tt,r:tt*.95,a:k*2.399+1,m:m,c:OC[k%OC.length]}});
+var S=[];for(i=0;i<110;i++)S.push({x:Math.random(),y:Math.random(),v:.0006+Math.random()*.0016,r:.6+Math.random()*2,d:Math.random()*6.28});
+var B=[];var rot=0,vel=0,lv=.18,T=0,dn=null,mv=0,lx=0;
+function geo(){var top=H*.2,h=H*.6,R=Math.min(W*.4,h*.42);return{top:top,h:h,R:R,cx:W/2}}
+function proj(p,g){var an=p.a+rot,z=Math.sin(an)*p.r*g.R,s=600/(600+z);return{x:g.cx+Math.cos(an)*p.r*g.R*s,y:g.top+p.y*g.h,z:z/g.R,s:s}}
+function star(cx,cy,r){x.beginPath();for(var k=0;k<10;k++){var rr=k%2?r*.45:r,an=-Math.PI/2+k*Math.PI/5;x.lineTo(cx+Math.cos(an)*rr,cy+Math.sin(an)*rr)}x.closePath();x.fill()}
+function frame(){T+=.016;if(!dn){rot+=.0045+vel;vel*=.95}lv+=((lit?1:.22)-lv)*.04;var g=geo();x.clearRect(0,0,W,H);
+x.globalCompositeOperation='lighter';
+for(var k=0;k<P.length;k++){var p=P[k],q=proj(p,g),al=(.25+.75*(1-(q.z+1)/2))*(.55+.45*Math.sin(T*p.w+p.s))*lv;x.fillStyle=pal[p.c];x.globalAlpha=al;var sz=(p.c?1.5:2.1)*q.s;x.fillRect(q.x-sz/2,q.y-sz/2+p.j*g.h,sz,sz)}
+x.globalAlpha=1;x.globalCompositeOperation='source-over';
+O.forEach(function(o){var q=proj(o,g);o.q=q;var rr=(7+3*lv)*q.s;var gr=x.createRadialGradient(q.x-rr*.35,q.y-rr*.35,1,q.x,q.y,rr);gr.addColorStop(0,'#fff');gr.addColorStop(.3,o.c);gr.addColorStop(1,'rgba(0,0,0,.6)');x.globalAlpha=(q.z<.2?1:.45)*(.5+.5*lv);x.fillStyle=gr;x.beginPath();x.arc(q.x,q.y,rr,0,7);x.fill();if(lit&&!opened[o.m]&&q.z<.2){x.globalAlpha=.35+.25*Math.sin(T*4);x.strokeStyle=o.c;x.lineWidth=2;x.beginPath();x.arc(q.x,q.y,rr+5,0,7);x.stroke()}});
+x.globalAlpha=1;x.shadowColor='#ffd166';x.shadowBlur=20+20*lv;x.fillStyle='#ffd98a';star(g.cx,g.top-6,12+4*lv);x.shadowBlur=0;
+for(k=B.length-1;k>=0;k--){var b=B[k];b.x+=b.vx;b.y+=b.vy;b.vy+=.05;b.l-=.02;if(b.l<=0){B.splice(k,1);continue}x.globalAlpha=b.l;x.fillStyle=b.c;x.fillRect(b.x,b.y,2.5,2.5)}
+x.fillStyle='#fff';S.forEach(function(s){s.y+=s.v;s.d+=.01;if(s.y>1)s.y=-.02;x.globalAlpha=.7;x.beginPath();x.arc(s.x*W+Math.sin(s.d)*12,s.y*H,s.r,0,7);x.fill()});
+x.globalAlpha=1;requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+function burst(px,py,c){for(var k=0;k<40;k++){var an=Math.random()*6.28,sp=1+Math.random()*3;B.push({x:px,y:py,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-1.5,l:1,c:c||pal[0]})}}
+cv.addEventListener('pointerdown',function(e){dn={x:e.clientX,y:e.clientY};lx=e.clientX;mv=0;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',function(e){if(!dn)return;var dx=e.clientX-lx;lx=e.clientX;rot+=dx*.012;vel=dx*.0012;mv+=Math.abs(dx)});
+cv.addEventListener('pointerup',function(e){var d=dn;dn=null;if(!d||mv>8)return;var px=e.clientX,py=e.clientY;
+if(!lit){lit=true;setHint();burst(px,py);setTimeout(function(){$('gb').classList.add('on')},900);return}
+var best=null,bd=26;O.forEach(function(o){if(!o.q||o.q.z>.2)return;var dd=Math.hypot(o.q.x-px,o.q.y-py);if(dd<bd){bd=dd;best=o}});
+if(best){opened[best.m]=1;burst(px,py,best.c);show('🎄',best.m,f?'حلوة ❤️':'حلوة ❤️',null)}else burst(px,py)});
+/* lock */
+if(C.pw&&!C.preview){var lk=document.createElement('div');lk.className='ov show lk';lk.innerHTML='<div class="cd"><div style="font-size:40px">🔒</div><p style="font-weight:800;font-size:19px;margin-top:6px"></p><input dir="ltr"><div class="h"></div><button class="btn"></button></div>';document.body.appendChild(lk);
+lk.querySelector('p').textContent=f?'الصفحة دي مقفولة، اكتبي الباسورد':'الصفحة دي مقفولة، اكتب الباسورد';var inp=lk.querySelector('input');if(C.pwType==='num')inp.inputMode='numeric';var bt=lk.querySelector('button');bt.textContent=f?'افتحي 🎁':'افتح 🎁';
+function norm(s){return String(s).replace(/\s+/g,'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).toLowerCase()}
+function tryIt(){if(norm(inp.value)===norm(C.pw)){lk.remove()}else{var c=lk.querySelector('.cd');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');if(C.hint){var h=lk.querySelector('.h');h.textContent='تلميح: '+C.hint;h.style.display='block'}}}
+bt.onclick=tryIt;inp.onkeydown=function(e){if(e.key==='Enter')tryIt()}}
+})();
+</script>
+
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var S={g:'f',pwType:'num',color:'green',photo:'',msgs:[]};
+var COLORS=[['green','أخضر كلاسيك','linear-gradient(90deg,#0b2a22,#2fd67a,#8dffb8)'],['gold','ذهبي','linear-gradient(90deg,#2a1d0b,#f2b84b,#ffe6a3)'],['ice','أزرق تلجي','linear-gradient(90deg,#0a1f2e,#6cc6ff,#d4f1ff)'],['red','أحمر','linear-gradient(90deg,#2a0b12,#ff4d6d,#ffc2c8)'],['purple','بنفسجي','linear-gradient(90deg,#1d0b2e,#b06cff,#e6ccff)'],['pink','وردي','linear-gradient(90deg,#2a0b1c,#ff8fbf,#ffd6e5)']];
+function D(g){var f=g==='f',n=f?'[اسمها]':'[اسمه]';return{
+title:f?'الشجرة دي عشانك يا '+n:'الشجرة دي عشانك يا '+n,
+msgs:f?['كل كورة هنا فيها حتة من قلبي ليكي يا '+n+' ❤️','إنتي أحلى حاجة حصلتلي السنة دي','ضحكتك بتنوّر أيامي أكتر من أي شجرة','معاكي كل يوم بيبقى عيد','شكرًا إنك في حياتي 🤍']:['كل كورة هنا فيها حتة من قلبي ليك يا '+n+' ❤️','إنت أحلى حاجة حصلتلي السنة دي','ضحكتك بتنوّر أيامي أكتر من أي شجرة','معاك كل يوم بيبقى عيد','شكرًا إنك في حياتي 🤍'],
+big:'Merry Christmas\nيا '+n+' 🎄',
+gift:f?'مش محتاج هدايا تحت الشجرة،\nإنتي الهدية اللي ربنا بعتهالي.\nكل سنة وإنتي معايا، وكل سنة وإنتي أحلى.':'مش محتاجة هدايا تحت الشجرة،\nإنت الهدية اللي ربنا بعتهالي.\nكل سنة وإنت معايا، وكل سنة وإنت أحلى.',
+wish:'وسنة جديدة سعيدة علينا إحنا الاتنين ✨',sign:'بحبك، [اسمك]'}}
+var F=['title','big','gift','wish','sign'];
+function fill(g){var d=D(g);F.forEach(function(k){$(k).value=d[k]});S.msgs=d.msgs.slice();renderMsgs()}
+function swap(old,g){var a=D(old),b=D(g);F.forEach(function(k){if($(k).value===a[k])$(k).value=b[k]});S.msgs=S.msgs.map(function(m,i){return m===a.msgs[i]?b.msgs[i]:m});renderMsgs()}
+function renderMsgs(){var box=$('msgs');box.innerHTML='';S.msgs.forEach(function(m,i){var r=document.createElement('div');r.className='msg';r.innerHTML='<span class="n">'+(i+1)+'</span><textarea class="inp" maxlength="160"></textarea><button class="x" title="امسح">✕</button>';var ta=r.querySelector('textarea');ta.value=m;ta.oninput=function(){S.msgs[i]=ta.value;upd()};var x=r.querySelector('.x');x.disabled=S.msgs.length<=1;x.style.opacity=S.msgs.length<=1?.3:1;x.onclick=function(){S.msgs.splice(i,1);renderMsgs();upd()};box.appendChild(r)});$('addMsg').style.display=S.msgs.length>=7?'none':'block';$('cnt').textContent=S.msgs.length+' من 7'}
+$('addMsg').onclick=function(){if(S.msgs.length<7){S.msgs.push('');renderMsgs();upd()}};
+function seg(id,key,cb){var b=$(id).querySelectorAll('button');b.forEach(function(el){el.onclick=function(){var old=S[key];b.forEach(function(z){z.classList.remove('on')});el.classList.add('on');S[key]=el.dataset.v;cb&&cb(old);upd()}})}
+seg('gender','g',function(old){if(old!==S.g)swap(old,S.g)});
+seg('pwType','pwType',function(){var n=S.pwType==='num';$('pw').inputMode=n?'numeric':'text';$('pw').placeholder=n?'مثلًا 10/11 أو 1402':'مثلًا اسم الدلع';$('pwNote').textContent=n?'أرقام بس، وتقدر تكتب تاريخ بـ / أو -. من غير مسافات. اللي هتوصله الهدية هيكتبه بنفس الكيبورد ده. سيبه فاضي لو عايز الصفحة تفتح على طول.':'حروف عربي أو إنجليزي من غير مسافات. سيبه فاضي لو عايز الصفحة تفتح على طول.'});
+$('pw').addEventListener('input',function(){if(S.pwType==='num')this.value=this.value.replace(/[^0-9٠-٩\/\-]/g,'');else this.value=this.value.replace(/\s/g,'')});
+var cb=$('colors');COLORS.forEach(function(c){var b=document.createElement('button');b.className='sw'+(c[0]===S.color?' on':'');b.innerHTML='<span style="background:'+c[2]+'"></span>'+c[1];b.onclick=function(){S.color=c[0];cb.querySelectorAll('.sw').forEach(function(z){z.classList.remove('on')});b.classList.add('on');upd()};cb.appendChild(b)});
+$('photo').onchange=function(){var file=this.files&&this.files[0];if(!file)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var m=700,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.photo=c.toDataURL('image/jpeg',.8);$('upBox').innerHTML='<img src="'+S.photo+'" alt="صورتكم"><strong>غيّر الصورة</strong>';$('upBox').appendChild($('photo'));$('rmPhoto').style.display='block';upd()};im.src=rd.result};rd.readAsDataURL(file)};
+$('rmPhoto').onclick=function(){S.photo='';$('upBox').innerHTML='<b>📷</b><strong>ارفع صورة</strong><p class="note">لحد 1 صورة. الصور بتتصغّر تلقائي عشان الصفحة تفتح بسرعة.</p>';$('upBox').appendChild($('photo'));$('photo').value='';this.style.display='none';upd()};
+function cfg(preview){return{g:S.g,to:$('to').value.trim(),from:$('from').value.trim(),pw:$('pw').value.trim(),pwType:S.pwType,hint:$('hint').value.trim(),color:S.color,music:$('music').value.trim(),title:$('title').value,msgs:S.msgs,photo:S.photo,big:$('big').value,gift:$('gift').value,wish:$('wish').value,sign:$('sign').value,preview:!!preview}}
+var VS=$('viewer-src').textContent,E='</'+'script>';
+function build(c){var j=JSON.stringify(c).replace(/</g,'\\u003c');return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>Happy Christmas 🎄</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet"></head><body><script id="cfg" type="application/json">'+j+E+'<script>'+VS+E+'</body></html>'}
+var tm;function upd(){clearTimeout(tm);tm=setTimeout(function(){$('pv').srcdoc=build(cfg(true))},350)}
+['to','from','pw','hint','music','title','big','gift','wish','sign'].forEach(function(k){$(k).addEventListener('input',upd)});
+$('replay').onclick=function(){$('pv').srcdoc=build(cfg(true))};
+var url='';
+$('make').onclick=function(){var ok=true;[['to','toErr'],['from','fromErr']].forEach(function(p){var bad=!$(p[0]).value.trim();$(p[1]).style.display=bad?'block':'none';if(bad&&ok){ok=false;$(p[0]).focus();$(p[0]).scrollIntoView({behavior:'smooth',block:'center'})}});if(!ok)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob([build(cfg(false))],{type:'text/html'}));$('done').classList.add('show')};
+$('dl').onclick=function(){var a=document.createElement('a');a.href=url;a.download='happy-christmas.html';document.body.appendChild(a);a.click();a.remove()};
+$('openTab').onclick=function(){window.open(url,'_blank')};
+$('closeDone').onclick=function(){$('done').classList.remove('show')};
+$('helpBtn').onclick=function(){$('helpM').classList.add('show')};
+document.querySelectorAll('[data-close]').forEach(function(b){b.onclick=function(){b.closest('.modal').classList.remove('show')}});
+document.querySelectorAll('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('show')})});
+fill('f');upd();
+/* page snow */
+var sc=$('snow'),sx=sc.getContext('2d'),fl=[];function rz(){sc.width=innerWidth;sc.height=innerHeight}rz();addEventListener('resize',rz);
+for(var i=0;i<60;i++)fl.push({x:Math.random(),y:Math.random(),v:.4+Math.random(),r:6+Math.random()*8,d:Math.random()*6});
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function snow(){sx.clearRect(0,0,sc.width,sc.height);sx.fillStyle='rgba(255,255,255,.35)';fl.forEach(function(p){if(!still){p.y+=p.v/innerHeight;p.d+=.01;if(p.y>1)p.y=-.03}sx.font=p.r+'px serif';sx.fillText('❄',p.x*sc.width+Math.sin(p.d)*14,p.y*sc.height)});if(!still)requestAnimationFrame(snow)}snow();
+})();
+</script>
+</body>
+</html>
