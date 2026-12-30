@@ -12,7 +12,7 @@
 :root{--bg:#120d12;--card:#1c161b;--card2:#241d23;--line:#3a3038;--text:#f6eee6;--muted:#a99ca4;--pink:#f8c4c9;--pink2:#e8919c;--green:#2fbf71;--gold:#f2c46d}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg);color:var(--text);font-family:Cairo,system-ui,sans-serif}
-body{min-height:100vh;padding-bottom:110px;overflow-x:hidden}
+body{min-height:100vh;padding-bottom:150px;overflow-x:hidden}
 button,input,textarea{font:inherit;color:inherit}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:1}
 header{position:sticky;top:0;z-index:20;background:rgba(18,13,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid #2a2128}
@@ -69,6 +69,11 @@ textarea.inp{min-height:80px;line-height:1.7}
 </style>
 </head>
 <body>
+<script>
+/* بيانات مشروع Supabase (المفتاح العام بس) */
+window.SB_URL='https://gmndrpeyhmdzqcerfnfb.supabase.co';
+window.SB_KEY='sb_publishable_03kY_DHRRU1H75AHtHH08A_ziMzgPrM';
+</script>
 <canvas id="snow"></canvas>
 <header>
   <div class="nav">
@@ -150,7 +155,7 @@ textarea.inp{min-height:80px;line-height:1.7}
   </aside>
 </main>
 
-<div class="bar"><div class="in">
+<div class="bar"><p class="note" style="text-align:center;padding:6px 14px 0;margin:0">الأسامي والرسايل والصورة ولينك الأغنية بتتحفظ، وصاحب الموقع يقدر يشوفها ويعرف الهدية اتفتحت ولا لأ.</p><div class="in">
   <div class="price"><small>شجرة الكريسماس</small><b>مجاني</b><em>100%</em></div>
   <button class="cta" id="make">اعمل صفحتك ←</button>
 </div></div>
@@ -240,11 +245,15 @@ cv.addEventListener('pointerup',function(e){var d=dn;dn=null;if(!d||mv>8)return;
 if(!lit){lit=true;setHint();burst(px,py);setTimeout(function(){$('gb').classList.add('on')},900);return}
 var best=null,bd=26;O.forEach(function(o){if(!o.q||o.q.z>.2)return;var dd=Math.hypot(o.q.x-px,o.q.y-py);if(dd<bd){bd=dd;best=o}});
 if(best){opened[best.m]=1;burst(px,py,best.c);show('🎄',best.m,f?'حلوة ❤️':'حلوة ❤️',null)}else burst(px,py)});
+/* opened */
+function opened_(){if(C.api&&C.id&&!C.preview)fetch(C.api+'gift_open',{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify({p_id:C.id})}).catch(function(){})}
+if(C.api&&C.id){var nt=document.createElement('div');nt.textContent='صاحب الموقع بيعرف إن الصفحة اتفتحت';nt.style.cssText='position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:10px;opacity:.55;pointer-events:none;z-index:20';document.body.appendChild(nt)}
+if(!C.pw)opened_();
 /* lock */
 if(C.pw&&!C.preview){var lk=document.createElement('div');lk.className='ov show lk';lk.innerHTML='<div class="cd"><div style="font-size:40px">🔒</div><p style="font-weight:800;font-size:19px;margin-top:6px"></p><input dir="ltr"><div class="h"></div><button class="btn"></button></div>';document.body.appendChild(lk);
 lk.querySelector('p').textContent=f?'الصفحة دي مقفولة، اكتبي الباسورد':'الصفحة دي مقفولة، اكتب الباسورد';var inp=lk.querySelector('input');if(C.pwType==='num')inp.inputMode='numeric';var bt=lk.querySelector('button');bt.textContent=f?'افتحي 🎁':'افتح 🎁';
 function norm(s){return String(s).replace(/\s+/g,'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).toLowerCase()}
-function tryIt(){if(norm(inp.value)===norm(C.pw)){lk.remove()}else{var c=lk.querySelector('.cd');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');if(C.hint){var h=lk.querySelector('.h');h.textContent='تلميح: '+C.hint;h.style.display='block'}}}
+function tryIt(){if(norm(inp.value)===norm(C.pw)){lk.remove();opened_()}else{var c=lk.querySelector('.cd');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');if(C.hint){var h=lk.querySelector('.h');h.textContent='تلميح: '+C.hint;h.style.display='block'}}}
 bt.onclick=tryIt;inp.onkeydown=function(e){if(e.key==='Enter')tryIt()}}
 })();
 </script>
@@ -278,10 +287,17 @@ function build(c){var j=JSON.stringify(c).replace(/</g,'\\u003c');return '<!doct
 var tm;function upd(){clearTimeout(tm);tm=setTimeout(function(){$('pv').srcdoc=build(cfg(true))},350)}
 ['to','from','pw','hint','music','title','big','gift','wish','sign'].forEach(function(k){$(k).addEventListener('input',upd)});
 $('replay').onclick=function(){$('pv').srcdoc=build(cfg(true))};
-var url='';
-$('make').onclick=function(){var ok=true;[['to','toErr'],['from','fromErr']].forEach(function(p){var bad=!$(p[0]).value.trim();$(p[1]).style.display=bad?'block':'none';if(bad&&ok){ok=false;$(p[0]).focus();$(p[0]).scrollIntoView({behavior:'smooth',block:'center'})}});if(!ok)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob([build(cfg(false))],{type:'text/html'}));$('done').classList.add('show')};
+var url='',testUrl='',lastKey='',gid='';
+var API=window.SB_URL+'/rest/v1/rpc/',KEY=window.SB_KEY;
+$('make').onclick=function(){var ok=true;[['to','toErr'],['from','fromErr']].forEach(function(p){var bad=!$(p[0]).value.trim();$(p[1]).style.display=bad?'block':'none';if(bad&&ok){ok=false;$(p[0]).focus();$(p[0]).scrollIntoView({behavior:'smooth',block:'center'})}});if(!ok)return;
+var c=cfg(false),key=JSON.stringify(c);if(key!==lastKey){lastKey=key;gid='g'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
+var data={};['to','from','title','msgs','photo','big','gift','wish','sign','music'].forEach(function(k){data[k]=c[k]});
+fetch(API+'gift_create',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_id:gid,p_data:data})}).then(function(r){return r.json()}).then(function(r){if(!r.ok)throw 0}).catch(function(){});
+if(url){URL.revokeObjectURL(url);URL.revokeObjectURL(testUrl)}
+testUrl=URL.createObjectURL(new Blob([build(c)],{type:'text/html'}));
+c.api=API;c.key=KEY;c.id=gid;url=URL.createObjectURL(new Blob([build(c)],{type:'text/html'}));$('done').classList.add('show')};
 $('dl').onclick=function(){var a=document.createElement('a');a.href=url;a.download='happy-christmas.html';document.body.appendChild(a);a.click();a.remove()};
-$('openTab').onclick=function(){window.open(url,'_blank')};
+$('openTab').onclick=function(){window.open(testUrl,'_blank')};
 $('closeDone').onclick=function(){$('done').classList.remove('show')};
 $('helpBtn').onclick=function(){$('helpM').classList.add('show')};
 document.querySelectorAll('[data-close]').forEach(function(b){b.onclick=function(){b.closest('.modal').classList.remove('show')}});
@@ -292,6 +308,43 @@ var sc=$('snow'),sx=sc.getContext('2d'),fl=[];function rz(){sc.width=innerWidth;
 for(var i=0;i<60;i++)fl.push({x:Math.random(),y:Math.random(),v:.4+Math.random(),r:6+Math.random()*8,d:Math.random()*6});
 var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function snow(){sx.clearRect(0,0,sc.width,sc.height);sx.fillStyle='rgba(255,255,255,.35)';fl.forEach(function(p){if(!still){p.y+=p.v/innerHeight;p.d+=.01;if(p.y>1)p.y=-.03}sx.font=p.r+'px serif';sx.fillText('❄',p.x*sc.width+Math.sin(p.d)*14,p.y*sc.height)});if(!still)requestAnimationFrame(snow)}snow();
+})();
+</script>
+<div id="adm" style="display:none;position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;padding:16px">
+  <div style="max-width:640px;margin:auto">
+    <button class="help" id="admClose">✕ إغلاق</button>
+    <h2 style="margin:12px 0">لوحة التحكم</h2>
+    <div id="admLogin"><input class="inp" type="password" id="admPw" placeholder="الباسورد" dir="ltr"><button class="cta" id="admGo" style="margin-top:12px">دخول</button></div>
+    <p id="admMsg" class="note"></p>
+    <div id="admList"></div>
+  </div>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var pw='',taps=0,tm;
+document.querySelector('.brand').addEventListener('click',function(){clearTimeout(tm);tm=setTimeout(function(){taps=0},1500);if(++taps>=5){taps=0;$('adm').style.display='block'}});
+function call(o){var a={p_pw:pw};if(o.id)a.p_id=o.id;return fetch(window.SB_URL+'/rest/v1/rpc/gift_'+o.action,{method:'POST',headers:{apikey:window.SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(a)}).then(function(r){if(!r.ok)throw 'net';return r.json()}).then(function(r){if(!r.ok)throw r.error;return r})}
+function fail(e){$('admMsg').textContent=e==='password'?'الباسورد غلط':e==='locked'?'محاولات كتير، استنى ١٠ دقايق':'حصلت مشكلة في الاتصال'}
+function el(tag,text,parent,cls){var e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;parent.appendChild(e);return e}
+function when(d){return d?new Date(d).toLocaleString('ar-EG'):''}
+function load(){$('admMsg').textContent='بيحمّل...';call({action:'list'}).then(function(r){
+  $('admLogin').style.display='none';var L=$('admList');L.innerHTML='';
+  var n=r.items.filter(function(i){return i.opened}).length;
+  $('admMsg').textContent='الهدايا: '+r.items.length+' · اتفتحت: '+n;
+  r.items.forEach(function(it){var d=it.data,c=el('div','',L,'card');
+    el('b','من '+d.from+' إلى '+d.to,c);
+    el('p','اتعملت: '+when(it.created),c,'note');
+    el('p',it.opened?'✅ اتفتحت: '+when(it.opened)+' ('+it.count+' مرة)':'⏳ لسه ما اتفتحتش',c,'note');
+    var det=el('details','',c);el('summary','كل التفاصيل',det);
+    [['العنوان',d.title],['رسايل الكور',d.msgs.join('\n')],['الجملة الكبيرة',d.big],['رسالة الهدية',d.gift],['الأمنية',d.wish],['التوقيع',d.sign],['الأغنية',d.music]].forEach(function(f){if(!f[1])return;el('b',f[0],det).style.display='block';el('p',f[1].split('[اسمها]').join(d.to).split('[اسمه]').join(d.to).split('[اسمك]').join(d.from),det,'note').style.whiteSpace='pre-line'});
+    if(it.hasPhoto){var pb=el('button','📷 اعرض الصورة',c,'add');pb.onclick=function(){call({action:'photo',id:it.id}).then(function(p){var im=document.createElement('img');im.src=p.photo;im.style.cssText='max-width:100%;border-radius:14px;margin-top:10px';pb.replaceWith(im)}).catch(fail)}}
+    var del=el('button','🗑 امسح',c,'add');del.style.marginTop='8px';del.onclick=function(){if(confirm('تمسح الهدية دي؟'))call({action:'delete',id:it.id}).then(load).catch(fail)};
+  });
+}).catch(fail)}
+$('admGo').onclick=function(){pw=$('admPw').value;load()};
+$('admPw').onkeydown=function(e){if(e.key==='Enter')$('admGo').onclick()};
+$('admClose').onclick=function(){pw='';$('admPw').value='';$('admList').innerHTML='';$('admMsg').textContent='';$('admLogin').style.display='block';$('adm').style.display='none'};
 })();
 </script>
 </body>
