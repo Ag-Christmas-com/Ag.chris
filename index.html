@@ -155,7 +155,7 @@ window.SB_KEY='sb_publishable_03kY_DHRRU1H75AHtHH08A_ziMzgPrM';
   </aside>
 </main>
 
-<div class="bar"><p style="text-align:center;padding:5px 10px 0;font-size:11px;color:var(--muted)">هديتك وصورتك بتتحفظ وصاحب الموقع يقدر يشوفها</p><div class="in">
+<div class="bar"><p style="text-align:center;padding:5px 10px 0;font-size:11px;color:var(--muted)">أسامي ورسايل هديتك بتتحفظ وصاحب الموقع يقدر يشوفها</p><div class="in">
   <div class="price"><small>شجرة الكريسماس</small><b>مجاني</b><em>100%</em></div>
   <button class="cta" id="make">اعمل صفحتك ←</button>
 </div></div>
@@ -291,7 +291,7 @@ var url='',testUrl='',lastKey='',gid='';
 var API=window.SB_URL+'/rest/v1/rpc/',KEY=window.SB_KEY;
 $('make').onclick=function(){var ok=true;[['to','toErr'],['from','fromErr']].forEach(function(p){var bad=!$(p[0]).value.trim();$(p[1]).style.display=bad?'block':'none';if(bad&&ok){ok=false;$(p[0]).focus();$(p[0]).scrollIntoView({behavior:'smooth',block:'center'})}});if(!ok)return;
 var c=cfg(false),key=JSON.stringify(c);if(key!==lastKey){lastKey=key;gid='g'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
-var data={};['to','from','title','msgs','photo','big','gift','wish','sign','music'].forEach(function(k){data[k]=c[k]});
+var data={};['to','from','title','msgs','big','gift','wish','sign','music'].forEach(function(k){data[k]=c[k]});
 fetch(API+'gift_create',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_id:gid,p_data:data})}).then(function(r){return r.json()}).then(function(r){if(!r.ok)throw 0}).catch(function(){});
 if(url){URL.revokeObjectURL(url);URL.revokeObjectURL(testUrl)}
 testUrl=URL.createObjectURL(new Blob([build(c)],{type:'text/html'}));
